@@ -1,0 +1,55 @@
+
+int btnM = 1;
+int btnL = 3;
+int btnR = 5;
+int btnS = 7;
+
+int A = 13;
+int B = 12;
+int C = 11;
+int D = 10;
+
+void setup() {
+  pinMode(btnM, INPUT_PULLUP);
+  pinMode(btnL, INPUT_PULLUP);
+  pinMode(btnR, INPUT_PULLUP);
+  pinMode(btnS, INPUT_PULLUP);
+
+  pinMode(A, OUTPUT);
+  pinMode(B, OUTPUT);
+  pinMode(C, OUTPUT);
+  pinMode(D, OUTPUT);
+}
+
+void loop() {
+
+  int M = digitalRead(btnM);
+  int L = digitalRead(btnL);
+  int R = digitalRead(btnR);
+  int S = digitalRead(btnS);
+
+  if (M == LOW) {
+    digitalWrite(A, HIGH);
+    digitalWrite(B, HIGH);
+    digitalWrite(C, HIGH);
+    digitalWrite(D, HIGH);
+  }
+  else if (L == LOW) {
+    digitalWrite(A, LOW);
+    digitalWrite(B, HIGH);
+    digitalWrite(C, LOW);
+    digitalWrite(D, HIGH);
+  }
+  else if (R == LOW) {
+    digitalWrite(A, HIGH);
+    digitalWrite(B, LOW);
+    digitalWrite(C, HIGH);
+    digitalWrite(D, LOW);
+  }
+  else {
+    digitalWrite(A, LOW);
+    digitalWrite(B, LOW);
+    digitalWrite(C, LOW);
+    digitalWrite(D, LOW);
+  }
+}
