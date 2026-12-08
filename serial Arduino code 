@@ -1,0 +1,87 @@
+first Arduino code 
+const byte btnM = 2;
+const byte btnL = 3;
+const byte btnR = 4;
+const byte btnS = 5;
+byte previousM = HIGH;
+byte previousL = HIGH;
+byte previousR = HIGH;
+byte previousS = HIGH;
+void setup() {
+ Serial.begin(9600);
+ pinMode(btnM, INPUT_PULLUP);
+ pinMode(btnL, INPUT_PULLUP);
+ pinMode(btnR, INPUT_PULLUP);
+ pinMode(btnS, INPUT_PULLUP);
+}
+void loop() {
+ byte currentM = digitalRead(btnM);
+ byte currentL = digitalRead(btnL);
+ byte currentR = digitalRead(btnR);
+ byte currentS = digitalRead(btnS);
+ if (previousM == HIGH && currentM == LOW) {
+ delay(25);
+ if (digitalRead(btnM) == LOW) Serial.write('M');
+ }
+ else if (previousL == HIGH && currentL == LOW) {
+ delay(25);
+ if (digitalRead(btnL) == LOW) Serial.write('L');
+ }
+ else if (previousR == HIGH && currentR == LOW) {
+ delay(25);
+ if (digitalRead(btnR) == LOW) Serial.write('R');
+ }
+ else if (previousS == HIGH && currentS == LOW) {
+ delay(25);
+ if (digitalRead(btnS) == LOW) Serial.write('S');
+ }
+ previousM = digitalRead(btnM);
+ previousL = digitalRead(btnL);
+ previousR = digitalRead(btnR);
+ previousS = digitalRead(btnS);
+
+
+const byte ledA = 13;
+const byte ledB = 12;
+const byte ledC = 11;
+const byte ledD = 10;
+void allOff() {
+ digitalWrite(ledA, LOW);
+ digitalWrite(ledB, LOW);
+ digitalWrite(ledC, LOW);
+ digitalWrite(ledD, LOW);
+}
+void setup() {
+ Serial.begin(9600);
+ pinMode(ledA, OUTPUT);
+ pinMode(ledB, OUTPUT);
+ pinMode(ledC, OUTPUT);
+ pinMode(ledD, OUTPUT);
+ allOff();
+}
+void loop() {
+ if (Serial.available() > 0) {
+ char command = Serial.read();
+ if (command == 'M') {
+ digitalWrite(ledA, HIGH);
+ digitalWrite(ledB, HIGH);
+ digitalWrite(ledC, HIGH);
+ digitalWrite(ledD, HIGH);
+ }
+ else if (command == 'L') {
+ digitalWrite(ledA, LOW);
+ digitalWrite(ledB, HIGH);
+ digitalWrite(ledC, LOW);
+ digitalWrite(ledD, HIGH);
+ }
+ else if (command == 'R') {
+ digitalWrite(ledA, HIGH);
+ digitalWrite(ledB, LOW);
+ digitalWrite(ledC, HIGH);
+ digitalWrite(ledD, LOW);
+ }
+ else if (command == 'S') {
+ allOff();
+ }
+ }
+}
